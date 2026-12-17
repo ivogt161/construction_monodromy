@@ -12,6 +12,7 @@ x = T.gen()
 U = PolynomialRing(T, 'y')
 y = U.gen()
 
+
 #Computations for Section 4.4.1
 
 #Computation of the branch divisor Delta_{p+q} in R_3 corresponding to choice of x such that x + y + p + q ~ K_C:
@@ -74,4 +75,4 @@ h = f/((-r1 + r2) * r2 * r1 * z * (z + 1) * (r2*z - r1) * (r1*z - r2) * (z - 1)^
 assert h == (1 + z + z^2) * x^2 - e1* (z^2 + z) * x + e2 * z^2
 
 #Check for Remark 4.7 in the case D = 2q: The quantity below vanishes when a root of h (equation 4.9) collides with the preimage of a node.
-assert h.subs(x = r1)*h.subs(x = r2)*h.subs(x = r3)*h.subs(x = z*r1)*h.subs(x = z*r2)*h.subs(x = z*r3) == z^6 * (-z*r1 + r3)^2 * (-z*r1 + r2)^2 * (-z*r2 + r3)^2 * (z*r3 - r1)^2 * (z*r3 - r2)^2 * (z*r2 - r1)^2
+assert h.subs(x = r1)*h.subs(x = r2)*h.subs(x = r3)*h.subs(x = z*r1)*h.subs(x = z*r2)*h.subs(x = z*r3) ==z^6 * (-z*r1 + r3)^2 * (-z*r1 + r2)^2 * (-z*r2 + r3)^2 * (z*r3 - r1)^2 * (z*r3 - r2)^2 * (z*r2 - r1)^2
