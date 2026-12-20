@@ -130,10 +130,10 @@ RES = res.subs(n0 = N0, n1 = N1, n2 = N2, n3 = N3, m0 = M0, m1 = M1, m2 = M2, m3
 #It turns out res factors. We divide out the following terms which are units and the three linear factors a - (ri + z*ri)
 deg6 = A(RES/(r3 * r2 * r1 * (r3*z - r1) * (r3*z - r2) * (r2*z - r1) * (r2*z - r3) * (r1*z - r2) * (r1*z - r3) * (zn - 1)^3 * (-zm + zn)^3 * (zm - 1)^3 * (z - 1)^3 * (-r1 + r3)^6 * (-r1 + r2)^6 * (-r2 + r3)^6 * z^6 * (a + (-r1)*z - r1) * (a + (-r2)*z - r2) * (a + (-r3)*z - r3)))
 
-
-#The coefficients c_i in Equation 4.19
-L = deg6.coefficients() #list of coefficients of a^i as polynomials in z,zm,zn whose coefficients are polynomials in r1,r2,r3
-
+s1 = deg6.subs(a = r1 + z*r1)
+s2 = deg6.subs(a = r2 + z*r2)
+s3 = deg6.subs(a = r3 + z*r3)
+ss = s1*s2*s3
 
 Z.<z,zm,zn> = PolynomialRing(QQ,'z,zm,zn') #zeta, zeta^m, zeta^n
 EZ.<e1,e2,e3> = PolynomialRing(Z,'e1,e2,e3') #elementary symmetric polynomials over Z
@@ -152,6 +152,19 @@ def sym_to_elem(f):
         g = g + coeff * e1^(a-b) * e2^(b-c) * e3^c
         f = f - coeff * ee[0]^(a-b) * ee[1]^(b-c) * ee[2]^c
     return g
+
+ss_elem_coeffs = [EZ(sym_to_elem(l)) for l in ss.coefficients()] #list of coefficients as elem sym functions, coerced into EZ
+ss_mons = [Z(m) for m in ss.monomials()] #turn the monomials into elements of Z so they can multiply with the e_i's in EZ
+ss_new = sum([ss_elem_coeffs[i]*ss_mons[i] for i in [0..len(ss_mons)-1]]) #zip back together
+
+H1 = z^2*zm*zn + z*zm*zn + z^2 - 3*z*zm - 3*z*zn + zm*zn + z + 1
+H2 = z^4*zm*zn + 2*z^3*zm*zn - 3*z^2*zm - 3*z^2*zn + 2*z + 1
+assert ss_new.subs(e1 = 0, e2 = 0, e3 = 1) == (-1) * (z^2 + z + 1)^3 * H1^3 * H2^6
+
+
+#The coefficients c_i in Equation 4.19
+L = deg6.coefficients() #list of coefficients of a^i as polynomials in z,zm,zn whose coefficients are polynomials in r1,r2,r3
+
 
 #The coefficients c_i in Equation 4.19 now as polynomials in e1,e2,e3 whose coefficients are polynomials in z,zm,zn
 LL = []
