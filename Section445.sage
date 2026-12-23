@@ -62,7 +62,7 @@ def Group_Test_h2(r):
             return True
     return False
 
-#Proof of Lemma 4.11
+#Proof of Lemma 4.12
 
 #Case 1: H_1(m,n) = 0
 MN = PolynomialRing(QQ, 'm, n')
@@ -190,7 +190,7 @@ for k in k_to_check:
 
 
 
-#Proof of Lemma 4.12
+#Proof of Lemma 4.14
 
 MN = PolynomialRing(QQ, 'm, n')
 m,n = MN.gens()
@@ -224,7 +224,7 @@ for row in TableData_h:
             d = lcm([m.denominator() for m in s])
             assert d <= D
         except ValueError:
-            assert pt == Partition([2, 2, 2, 2, 2, 2])
+            assert p == Partition([2, 2, 2, 2, 2, 2])
             if not Group_Test_h(r):
                 assert Group_Test_h2(r)
 
@@ -243,7 +243,7 @@ for row in TableData_h:
 
 hmn = -z^4*zm*zn + z^3*zm*zn^2 + z^3*zn^2 - z^2*zm*zn - 2*z^2*zn^2 + 2*z^2*zm + z^2*zn - z*zm - z + zn
 
-#Exceptions (k, n, m) in (1), (2), (3) of Lemma 4.12
+#Exceptions (k, n, m) in (1), (2), (3) of Lemma 4.14
 exception_list = [(10, 2, 7), (18, 2, 14), (30, 3, 27)]
 #Evaluate hmn directly in the kth cyclotomic field for all possible m, n
 for k in k_to_check:
